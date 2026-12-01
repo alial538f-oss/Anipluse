@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b16">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png"><title>AniPulse V3</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#080b16;color:#f8fafc;font-family:system-ui,Arial;padding-bottom:82px}
+.panel{background:#111827;border:1px solid #263247;border-radius:16px}.btn{background:#7c3aed;color:white;border-radius:11px;padding:10px 13px;font-weight:650}.btn2{background:#202b3d;border:1px solid #34445c;border-radius:11px;padding:10px 13px}
+.field{width:100%;background:#0b1220;border:1px solid #334155;border-radius:11px;padding:12px;color:white;outline:none}.field:focus{border-color:#a78bfa}
+.page{display:none}.page.active{display:block}.poster{width:100%;height:155px;object-fit:cover;background:#202b3d}.muted{color:#9ca3af}nav{position:fixed;bottom:0;left:0;right:0;background:#101827;border-top:1px solid #334155;z-index:20;padding:9px max(10px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom))}
+video{display:block;width:100%;max-height:55vh;background:#000;aspect-ratio:16/9}.pill{border:1px solid #475569;border-radius:999px;padding:6px 12px;font-size:12px}.hide{display:none!important}
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#080b12;--surface:#111722;--surface2:#171f2c;--line:#263241;--muted:#8d9aaa;--white:#f3f6f8;--lime:#c6f36a;--cyan:#65e6d2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,system-ui,sans-serif;padding:0 0 calc(90px + env(safe-area-inset-bottom));letter-spacing:-.02em}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 85% 4%,rgba(63,111,120,.15),transparent 35%),radial-gradient(ellipse at 0% 45%,rgba(114,139,67,.07),transparent 32%)}
+.topbar{height:76px;padding:0 max(22px,calc((100vw - 900px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(8,11,18,.88);backdrop-filter:blur(18px);position:sticky;top:0;z-index:30}
+.brand-lockup{display:flex;align-items:center;gap:11px}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--lime);color:#11170a;display:grid;place-items:center;font:800 23px 'Space Grotesk';position:relative;box-shadow:0 0 28px #c6f36a25}.brand-mark span{font-size:10px;position:absolute;right:5px;top:4px}
+.brand-name{font:700 17px 'Space Grotesk';letter-spacing:.08em}.brand-name span{color:var(--lime)}.brand-sub,.section-overline,.hero-kicker,.section-index,.count-chip,.nav-item,.hero-cta,.sync-btn,.back-link,.favorite-pill,.player-controls button{font-family:'DM Mono',monospace;letter-spacing:.12em}
+.brand-sub{font-size:8px;color:#778493;margin-top:2px;letter-spacing:.19em}.icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:#111722;color:var(--lime);font-size:18px}
+.app-shell{max-width:900px;margin:0 auto;padding:26px 22px 36px}.page{display:none}.page.active{display:block}.eyebrow{font:10px 'DM Mono';letter-spacing:.17em;color:#a9b6c4;display:flex;align-items:center;gap:9px;margin:8px 0 14px}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.hero{min-height:310px;border:1px solid #34423e;border-radius:25px;overflow:hidden;position:relative;padding:35px 32px;background:linear-gradient(105deg,#18241f 0%,#17252a 55%,#1a3034 100%);isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,19,18,.96),rgba(11,19,18,.7) 49%,rgba(11,19,18,.1)),radial-gradient(circle at 75% 45%,#b5f36b30,transparent 30%)}
+.hero-copy{max-width:410px;position:relative;z-index:2}.hero-kicker{font-size:9px;color:var(--lime)}.hero h1{font:700 clamp(39px,8vw,65px)/.98 'Space Grotesk';letter-spacing:-.07em;margin:16px 0}.hero h1 em,.page-heading h1 em{font-style:normal;color:var(--lime)}.hero p{max-width:330px;color:#b5c1bd;font-size:12px;line-height:1.8}.hero-cta{margin-top:15px;border:0;border-radius:9px;background:var(--lime);color:#10160b;padding:13px 16px;font-size:9px;font-weight:700}.hero-cta span{font-size:15px;margin-left:18px}
+.hero-orbit{position:absolute;border:1px solid #c6f36a3b;border-radius:50%;z-index:-1}.orbit-one{width:290px;height:290px;right:7%;top:10px}.orbit-two{width:220px;height:220px;right:11%;top:45px;border-color:#65e6d250}.hero-symbol{position:absolute;right:13%;top:28px;font:200px/1 'Space Grotesk';color:#c6f36a;opacity:.12;transform:rotate(-12deg)}.hero-stamp{position:absolute;right:8%;bottom:25px;border:1px solid #c6f36a7a;color:var(--lime);padding:9px 12px;font:9px/1.5 'DM Mono';letter-spacing:.16em;transform:rotate(-8deg)}
+.search-wrap{height:53px;margin:18px 0 24px;border:1px solid #2c3846;background:#101722;border-radius:13px;display:flex;align-items:center;padding:0 15px;gap:10px}.search-wrap>span{font-size:25px;color:var(--lime)}.search-wrap .field{border:0;background:transparent;padding:10px 0;flex:1;min-width:0}.search-wrap kbd{font:9px 'DM Mono';color:#6e7b88;border:1px solid #34404e;padding:4px 6px;border-radius:5px}
+.field{width:100%;background:#0c121b;border:1px solid #2b3745;border-radius:10px;padding:13px 14px;color:#f3f6f8;outline:none;font:12px Manrope;margin:5px 0}.field:focus{border-color:var(--lime);box-shadow:0 0 0 3px #c6f36a12}.field::placeholder{color:#697687}
+.library-banner{display:flex;align-items:center;justify-content:space-between;padding:19px 20px;border:1px solid #293640;border-radius:16px;background:linear-gradient(110deg,#121c22,#131b20)}.library-banner b{display:block;font:600 17px 'Space Grotesk';margin:5px 0}.library-banner p{margin:0;color:var(--muted);font-size:10px}.section-overline{font-size:8px;color:#8c9b9e;letter-spacing:.19em}.sync-btn{border:1px solid #52633a;background:#1d2a1c;color:var(--lime);border-radius:9px;padding:10px 12px;font-size:12px}.sync-btn span{font-size:8px}
+.status-line{font-size:10px;color:var(--cyan);min-height:12px;margin:8px 2px}.section-heading{display:flex;align-items:end;justify-content:space-between;margin:31px 0 15px}.section-heading h2{font:600 24px 'Space Grotesk';letter-spacing:-.05em;margin:5px 0 0}.section-heading h2 span{color:var(--lime)}.section-index{font-size:8px;color:#62717e}.category-row{display:flex;gap:8px;overflow-x:auto;padding:1px 0 7px;scrollbar-width:none}.category-row::-webkit-scrollbar{display:none}.pill{white-space:nowrap;border:1px solid #34414c;border-radius:99px;padding:9px 15px;background:#111923;color:#aab6c0;font:9px 'DM Mono';letter-spacing:.06em}.pill.bg-violet-700,.pill:focus{background:var(--lime)!important;color:#10160b;border-color:var(--lime)}
+.collection-heading{margin-top:28px}.count-chip{font-size:9px;color:var(--lime);border:1px solid #435139;border-radius:99px;padding:7px 10px}
+.anime-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.panel{background:var(--surface);border:1px solid #293441;border-radius:15px;overflow:hidden;transition:transform .2s,border-color .2s}.panel:active{transform:scale(.985)}.poster{width:100%;height:clamp(155px,44vw,245px);object-fit:cover;background:#1a2530;display:block}.panel .p-3{padding:12px}.panel b{font:600 13px 'Space Grotesk';line-height:1.4}.muted{color:var(--muted)}.panel .muted{font-size:9px;letter-spacing:.05em}.btn{background:var(--lime);color:#10160b;border:0;border-radius:8px;padding:10px 13px;font:700 9px 'DM Mono';letter-spacing:.08em}.btn2{background:#18222d;border:1px solid #34414d;border-radius:8px;padding:9px 12px;color:#dce5e8;font:10px 'DM Mono'}.panel .flex{display:flex;gap:7px;margin-top:11px}.panel .flex .btn{flex:1}
+.subpage{padding-top:16px}.page-heading{margin:12px 0 25px}.page-heading h1{font:700 clamp(34px,8vw,48px) 'Space Grotesk';letter-spacing:-.07em;margin:7px 0}.page-heading p{color:var(--muted);font-size:12px}
+.back-link{background:transparent;border:0;color:var(--lime);font-size:9px;padding:8px 0}.player-title-row{display:flex;justify-content:space-between;align-items:center;margin:20px 0 15px}.player-title-row h1{font:600 25px 'Space Grotesk';margin:5px 0}.favorite-pill{border:1px solid #4a5b43;color:var(--lime);background:#182218;padding:10px;border-radius:8px;font-size:9px}.player-frame{border:1px solid #303d49;background:#101720;border-radius:17px;overflow:hidden}.player-frame video{display:block;width:100%;max-height:55vh;background:#000;aspect-ratio:16/9}.player-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}.player-controls button{background:#1b2631;color:#dce6e8;border:1px solid #34414c;border-radius:7px;padding:10px 3px;font-size:8px}.player-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.player-options label,.settings-card label{font:9px 'DM Mono';color:#91a0ac;letter-spacing:.1em}.audio-option{grid-column:span 2}.episode-list{display:grid;gap:8px}.episode-list button{text-align:left!important;padding:14px!important;color:#e8eff1}
+.settings-card{background:#111923;border:1px solid #293642;border-radius:17px;padding:18px;margin:13px 0}.settings-card-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}.settings-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:#24301f;color:var(--lime);font-size:19px}.settings-card h2{font:600 17px 'Space Grotesk';margin:4px 0}.helper{font-size:10px;color:#94a2ad;line-height:1.8;margin:8px 0 14px}.primary-action,.secondary-action{width:100%;border-radius:9px;padding:13px;margin-top:9px;font:700 9px 'DM Mono';letter-spacing:.12em}.primary-action{background:var(--lime);color:#11170a;border:0}.secondary-action{background:#18232d;color:#dbe5e8;border:1px solid #35434f}.settings-divider{height:1px;background:#2b3742;margin:20px 0}.firebase-note{border-color:#4c4933;background:#171a17}
+.bottom-nav{position:fixed;z-index:40;bottom:0;left:0;right:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(10px,5vw,48px);background:rgba(9,13,19,.94);border-top:1px solid #27323d;backdrop-filter:blur(18px)}.nav-item{min-width:57px;background:transparent;border:0;color:#758391;font-size:8px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav-item span{font:20px 'Space Grotesk';line-height:1.2}.nav-item.active{color:var(--lime)}.nav-item.active span{filter:drop-shadow(0 0 8px #c6f36a88)}
+.hide{display:none!important}
+@media(min-width:700px){.anime-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.hero{min-height:340px;padding:48px}.hero-symbol{font-size:250px}.poster{height:240px}}
+@media(max-width:380px){.app-shell{padding-left:15px;padding-right:15px}.hero{padding:25px 20px;min-height:290px}.hero-stamp{right:5%;font-size:7px}.player-controls button{font-size:7px}.brand-name{font-size:15px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-lockup">
+    <div class="brand-mark">A<span>✦</span></div>
+    <div><div class="brand-name">ANIPULSE<span>.</span></div><div class="brand-sub">YOUR ANIME UNIVERSE</div></div>
+  </div>
+  <button class="icon-btn" onclick="go('settings')" aria-label="Settings">⚙</button>
+</header>
+<main class="app-shell">
+<section id="home" class="page active">
+  <div class="eyebrow"><span class="live-dot"></span> THE NEXT EPISODE STARTS HERE</div>
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="hero-kicker">WELCOME TO ANIPULSE</span>
+      <h1>Enter your<br><em>anime era.</em></h1>
+      <p>Discover stories. Save your favorites. Pick up right where you left off.</p>
+      <button class="hero-cta" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">EXPLORE LIBRARY <span>↗</span></button>
+    </div>
+    <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    <div class="hero-symbol">ア</div>
+    <div class="hero-stamp">PLAY<br>YOUR<br>WORLD</div>
+  </div>
+  <div class="search-wrap"><span>⌕</span><input id="search" class="field" placeholder="Search anime, genres, titles..." autocomplete="off"><kbd>⌘ K</kbd></div>
+  <div class="library-banner">
+    <div><div class="section-overline">CURATED FOR YOU</div><b>A universe of stories</b><p>Keep your watchlist close and your next adventure closer.</p></div>
+    <button class="sync-btn" onclick="refreshApi()">↻ <span>SYNC</span></button>
+  </div>
+  <p id="homeStatus" class="status-line" aria-live="polite"></p>
+  <div class="section-heading"><div><div class="section-overline">BROWSE BY MOOD</div><h2>Find your vibe<span>.</span></h2></div><span class="section-index">01 / GENRES</span></div>
+  <div class="category-row" id="categories"></div>
+  <div class="section-heading collection-heading"><div><div class="section-overline">YOUR PERSONAL LINEUP</div><h2>Anime collection<span>.</span></h2></div><span id="count" class="count-chip"></span></div>
+  <div id="grid" class="anime-grid"></div>
+</section>
+
+<section id="favorites" class="page subpage">
+  <div class="page-heading"><div class="section-overline">YOUR SHORTLIST</div><h1>Saved <em>favorites.</em></h1><p>All the stories you want to come back to.</p></div>
+  <div id="favGrid" class="anime-grid"></div>
+</section>
+<section id="history" class="page subpage">
+  <div class="page-heading"><div class="section-overline">PICK UP WHERE YOU LEFT OFF</div><h1>Watch <em>history.</em></h1><p>Your recently opened anime, all in one place.</p></div>
+  <div id="historyGrid" class="anime-grid"></div>
+</section>
+<section id="player" class="page subpage">
+  <button class="back-link" onclick="go('home')">← BACK TO DISCOVER</button>
+  <div class="player-title-row"><div><div class="section-overline">NOW PLAYING</div><h1 id="playerTitle">Anime title</h1></div><button class="favorite-pill" onclick="toggleFav()">♡ SAVE</button></div>
+  <div class="player-frame"><video id="video" controls playsinline webkit-playsinline preload="metadata"></video><div class="player-controls"><button onclick="seek(-10)">↶ 10 SEC</button><button onclick="togglePlay()">▶ / ❚❚</button><button onclick="seek(10)">10 SEC ↷</button><button onclick="fullScreen()">⛶ FULLSCREEN</button></div></div>
+  <div class="player-options">
+    <label>PLAYBACK SPEED<select id="speed" class="field" onchange="video.playbackRate=+this.value"><option>.5</option><option>.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+    <label>STREAM QUALITY<select id="quality" class="field" onchange="setQuality(this.value)"><option value="-1">Auto</option></select></label>
+    <label class="audio-option">AUDIO TRACK<select id="audio" class="field" onchange="setAudio(this.value)"><option value="-1">Default</option></select></label>
+  </div>
+  <p id="playerStatus" class="status-line" aria-live="polite"></p>
+  <div class="section-heading"><div><div class="section-overline">KEEP WATCHING</div><h2>Episodes<span>.</span></h2></div></div><div id="episodes" class="episode-list"></div>
+</section>
+<section id="settings" class="page subpage">
+  <div class="page-heading"><div class="section-overline">MAKE IT YOURS</div><h1>App <em>control.</em></h1><p>Connect your source, manage your library and keep a backup.</p></div>
+  <div class="settings-card">
+    <div class="settings-card-head"><span class="settings-icon">⌘</span><div><div class="section-overline">CONTENT SOURCE</div><h2>Anilist / Anilixrus API</h2></div></div>
+    <p class="helper">Add your API endpoint and optional key. The key is stored in this browser on this device. Do not treat a browser-stored key as a production secret.</p>
+    <input id="apiUrl" class="field" placeholder="API endpoint URL (https://...)">
+    <input id="apiKey" class="field" type="password" placeholder="API key (optional)">
+    <input id="apiHeader" class="field" placeholder="Key header name (e.g. Authorization)" value="Authorization">
+    <input id="apiPath" class="field" placeholder="Results path (e.g. data.results) — optional">
+    <button class="primary-action" onclick="saveApi()">SAVE API SETTINGS ↗</button><button class="secondary-action" onclick="refreshApi()">CONNECT & SYNC</button><p id="apiStatus" class="status-line" aria-live="polite"></p>
+  </div>
+  <div class="settings-card">
+    <div class="settings-card-head"><span class="settings-icon">＋</span><div><div class="section-overline">LIBRARY TOOLS</div><h2>Anime & episode manager</h2></div></div>
+    <input id="newName" class="field" placeholder="Anime title"><input id="newImage" class="field" placeholder="Poster image URL (optional)"><input id="newCategory" class="field" placeholder="Genre (e.g. Action)">
+    <input id="newVideo" class="field" placeholder="Video URL (.mp4 or .m3u8)">
+    <button class="primary-action" onclick="addAnime()">＋ ADD ANIME</button>
+    <div class="settings-divider"></div><div class="section-overline">ADD AN EPISODE</div>
+    <select id="episodeAnime" class="field"></select><input id="epName" class="field" placeholder="Episode title"><input id="epUrl" class="field" placeholder="Episode video URL"><button class="primary-action" onclick="addEpisode()">ADD EPISODE ↗</button>
+  </div>
+  <div class="settings-card">
+    <div class="settings-card-head"><span class="settings-icon">⇧</span><div><div class="section-overline">YOUR DATA</div><h2>Backup & restore</h2></div></div>
+    <p class="helper">Export your local library data to a JSON file or restore a previous backup.</p><button class="secondary-action" onclick="exportData()">EXPORT BACKUP ↓</button><input type="file" id="importFile" class="field" accept="application/json" onchange="importData(event)">
+  </div>
+  <div class="settings-card firebase-note"><div class="section-overline">CLOUD FEATURES</div><h2>Firebase connection</h2><p class="helper">Firebase is not connected in this trial build. Secure admin login and cloud sync require Firebase project configuration, an enabled authentication provider and Firestore security rules.</p></div>
+</section>
+</main>
+<nav class="bottom-nav"><button class="nav-item active" onclick="go('home')"><span>⌂</span>DISCOVER</button><button class="nav-item" onclick="go('favorites')"><span>♡</span>SAVED</button><button class="nav-item" onclick="go('history')"><span>◷</span>HISTORY</button><button class="nav-item" onclick="go('settings')"><span>⚙</span>MANAGE</button></nav>
+<script>
+const STORE='anipulse_v3_data';
+const starter=[
+{id:'demo-naruto',name:'Naruto Shippuden (Demo)',category:'Action',image:'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600',video:'https://www.w3schools.com/html/mov_bbb.mp4',episodes:[]},
+{id:'demo-jujutsu',name:'Jujutsu Kaisen (Demo)',category:'Action',image:'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=600',video:'https://www.w3schools.com/html/mov_bbb.mp4',episodes:[]},
+{id:'demo-demon',name:'Demon Slayer (Demo)',category:'Fantasy',image:'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600',video:'https://www.w3schools.com/html/mov_bbb.mp4',episodes:[]}
+];
+let state=loadState(), currentId=null, hls=null, activeCategory='All';
+function loadState(){try{return JSON.parse(localStorage.getItem(STORE))||{anime:starter,favs:[],history:[],api:{}}}catch(e){return {anime:starter,favs:[],history:[],api:{}}}}
+function persist(){localStorage.setItem(STORE,JSON.stringify(state))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function validUrl(s){try{let u=new URL(s);return ['http:','https:'].includes(u.protocol)}catch{return false}}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav-item').forEach((b,i)=>b.classList.toggle('active',['home','favorites','history','settings'][i]===id));if(id==='favorites')renderFav();if(id==='history')renderHistory();if(id==='settings')fillSettings();window.scrollTo(0,0)}
+function card(a){return `<article class="panel overflow-hidden"><img class="poster" loading="lazy" src="${esc(a.image||'')}" onerror="this.style.display='none'"><div class="p-3"><b class="text-sm block">${esc(a.name)}</b><p class="muted text-xs mt-1">${esc(a.category||'Anime')}</p><div class="flex gap-2 mt-3"><button class="btn flex-1 text-xs" onclick="openAnime('${esc(a.id)}')">Watch</button><button class="btn2" aria-label="Favorite" onclick="toggleFav('${esc(a.id)}')">♡</button></div></div></article>`}
+function render(){let q=document.getElementById('search').value.trim().toLowerCase();let list=state.anime.filter(a=>(a.name||'').toLowerCase().includes(q)&&(activeCategory==='All'||a.category===activeCategory));document.getElementById('grid').innerHTML=list.map(card).join('')||'<p class="muted col-span-2">No anime found. Try another search.</p>';document.getElementById('count').textContent=list.length+' titles';let cats=['All',...new Set(state.anime.map(a=>a.category||'Anime'))];document.getElementById('categories').innerHTML=cats.map(c=>`<button class="pill ${c===activeCategory?'bg-violet-700':''}" onclick="activeCategory='${esc(c)}';render()">${esc(c)}</button>`).join('');document.getElementById('episodeAnime').innerHTML=state.anime.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}
+function renderFav(){document.getElementById('favGrid').innerHTML=state.anime.filter(a=>state.favs.includes(a.id)).map(card).join('')||'<p class="muted">No favorites saved yet.</p>'}
+function renderHistory(){document.getElementById('historyGrid').innerHTML=state.history.map(id=>state.anime.find(a=>a.id===id)).filter(Boolean).map(card).join('')||'<p class="muted">Your watch history is empty.</p>'}
+function toggleFav(id=currentId){if(!id)return;state.favs=state.favs.includes(id)?state.favs.filter(x=>x!==id):[...state.favs,id];persist();renderFav()}
+function openAnime(id){let a=state.anime.find(x=>x.id===id);if(!a)return;currentId=id;document.getElementById('playerTitle').textContent=a.name;let eps=a.episodes||[];document.getElementById('episodes').innerHTML=eps.map((e,i)=>`<button class="btn2 w-full text-left" onclick="playUrl('${esc(e.video)}')">▶ ${esc(e.name||'Episode '+(i+1))}</button>`).join('')||'<p class="muted text-xs">No episodes added yet. The main video will play instead.</p>';state.history=[id,...state.history.filter(x=>x!==id)].slice(0,30);persist();go('player');playUrl(eps[0]?.video||a.video)}
+const video=document.getElementById('video');
+function stopPlayer(){if(hls){hls.destroy();hls=null}video.pause();video.removeAttribute('src');video.load();document.getElementById('quality').innerHTML='<option value="-1">Auto</option>';document.getElementById('audio').innerHTML='<option value="-1">Default</option>'}
+function playUrl(url){if(!validUrl(url)){document.getElementById('playerStatus').textContent='Please provide a valid video URL.';return}stopPlayer();document.getElementById('playerStatus').textContent='Loading video…';if(/\.m3u8($|\?)/i.test(url)&&window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true});hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>{setupTracks();document.getElementById('playerStatus').textContent='Stream loaded.'});hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){document.getElementById('playerStatus').textContent='Stream error: '+d.type+'. Check the URL, CORS and stream access.';hls.destroy();hls=null}})}else{video.src=url;video.addEventListener('loadedmetadata',()=>{document.getElementById('playerStatus').textContent='Video loaded.';setupTracks()}, {once:true});video.addEventListener('error',()=>document.getElementById('playerStatus').textContent='Video failed to load. Check the URL, format and server CORS settings.',{once:true});video.load()}}
+function setupTracks(){let q=document.getElementById('quality'),a=document.getElementById('audio');q.innerHTML='<option value="-1">Auto</option>';a.innerHTML='<option value="-1">Default</option>';if(!hls)return;hls.levels.forEach((l,i)=>q.add(new Option((l.height||'?')+'p',i)));hls.audioTracks.forEach((t,i)=>a.add(new Option(t.name||t.lang||'Track '+(i+1),i)))}
+function setQuality(v){if(hls)hls.currentLevel=Number(v)}function setAudio(v){if(hls)hls.audioTrack=Number(v)}
+function seek(n){if(Number.isFinite(video.duration))video.currentTime=Math.max(0,Math.min(video.duration,video.currentTime+n))}
+function togglePlay(){if(video.paused)video.play().catch(()=>document.getElementById('playerStatus').textContent='Playback could not start. Check stream permissions.');else video.pause()}
+function fullScreen(){let box=video.parentElement;if(box.requestFullscreen)box.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else document.getElementById('playerStatus').textContent='Fullscreen is not available in this browser.'}
+function addAnime(){let name=document.getElementById('newName').value.trim(),url=document.getElementById('newVideo').value.trim(),image=document.getElementById('newImage').value.trim(),cat=document.getElementById('newCategory').value.trim()||'Anime';if(!name||!validUrl(url)){alert('Anime title and a valid video URL are required.');return}if(image&&!validUrl(image)){alert('Please enter a valid poster URL.');return}state.anime.push({id:'local-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,image,video:url,category:cat,episodes:[]});persist();render();['newName','newImage','newVideo','newCategory'].forEach(id=>document.getElementById(id).value='');alert('Anime added successfully.')}
+function addEpisode(){let id=document.getElementById('episodeAnime').value,name=document.getElementById('epName').value.trim(),url=document.getElementById('epUrl').value.trim(),a=state.anime.find(x=>x.id===id);if(!a||!name||!validUrl(url)){alert('Select an anime and enter an episode title and valid video URL.');return}a.episodes=a.episodes||[];a.episodes.push({name,video:url});persist();openAnime(id);go('settings');document.getElementById('epName').value='';document.getElementById('epUrl').value='';alert('Episode added successfully.')}
+function fillSettings(){let x=state.api||{};document.getElementById('apiUrl').value=x.url||'';document.getElementById('apiKey').value=x.key||'';document.getElementById('apiHeader').value=x.header||'Authorization';document.getElementById('apiPath').value=x.path||''}
+function saveApi(){let url=document.getElementById('apiUrl').value.trim();if(url&&!validUrl(url)){alert('Please enter a valid API URL.');return}state.api={url,key:document.getElementById('apiKey').value.trim(),header:document.getElementById('apiHeader').value.trim()||'Authorization',path:document.getElementById('apiPath').value.trim()};persist();document.getElementById('apiStatus').textContent='API settings saved on this device.'}
+function getPath(obj,path){return path.split('.').filter(Boolean).reduce((v,k)=>v?.[k],obj)}
+async function refreshApi(){saveApi();let s=document.getElementById('apiStatus');s.textContent='Connecting to API…';let cfg=state.api;if(!cfg.url){s.textContent='Enter an API endpoint first.';return}try{let headers={Accept:'application/json'};if(cfg.key)headers[cfg.header]=cfg.key;let res=await fetch(cfg.url,{headers});if(!res.ok)throw Error('HTTP '+res.status);let data=await res.json();let rows=cfg.path?getPath(data,cfg.path):(Array.isArray(data)?data:data.results??data.data??data.anime??data.items);if(!Array.isArray(rows))throw Error('No results array found. Check the Results path.');let imported=rows.map((x,i)=>({id:'api-'+String(x.id??x.mal_id??x.slug??i),name:x.title??x.name??x.englishTitle??'Untitled',category:x.category??x.genre??'Anime',image:x.image??x.poster??x.coverImage?.large??x.images?.jpg?.image_url??'',video:x.video??x.url??x.streamUrl??'',episodes:Array.isArray(x.episodes)?x.episodes.map((e,n)=>({name:e.title??e.name??'Episode '+(n+1),video:e.video??e.url??e.streamUrl??''})):[]}));state.anime=[...state.anime.filter(a=>!a.id.startsWith('api-')),...imported];persist();render();s.textContent=imported.length+' Anime imported from API. If titles load without playable videos, API response mapping is needed.'}catch(e){s.textContent='API Error: '+e.message+'. Check CORS, endpoint, key/header and response format.'}}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='anipulse-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.anime))throw Error('Invalid backup file');state={anime:x.anime,favs:Array.isArray(x.favs)?x.favs:[],history:Array.isArray(x.history)?x.history:[],api:x.api||{}};persist();render();alert('Backup restored successfully')}catch(e){alert('Import failed: '+e.message)}};r.readAsText(f)}
+document.getElementById('search').addEventListener('input',render);
+video.addEventListener('error',()=>{if(video.error)document.getElementById('playerStatus').textContent='Playback error (code '+video.error.code+'). Check the video URL, file format and host CORS permissions.'});
+render();fillSettings();
+</script><script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+</body></html>
